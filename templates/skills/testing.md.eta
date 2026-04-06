@@ -1,0 +1,22 @@
+# Testing skill — <%= it.projectName %>
+
+## Framework: <%= it.testFramework %>
+
+## What to test
+
+- Business logic and custom hooks — unit tests
+- User-facing flows — integration tests with React Testing Library
+<% if (it.testFramework === 'playwright' || it.testFramework === 'cypress') { %>- Critical user journeys — E2E tests<% } %>
+
+## What NOT to test
+
+- Implementation details (internal state, private methods)
+- Third-party library behaviour
+- Styling (unless it drives logic)
+
+## Conventions
+
+- Test files co-located with source: `Component.test.tsx`
+- E2E tests in `tests/e2e/`
+- Use `describe` blocks to group related tests
+- Arrange / Act / Assert pattern — one assertion per test where possible

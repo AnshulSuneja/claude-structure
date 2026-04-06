@@ -1,0 +1,27 @@
+# Next.js skill — <%= it.projectName %>
+
+## Router
+
+Using Next.js App Router.
+
+- Pages live in `app/` directory
+- Layouts: `layout.tsx` per route segment
+- Loading states: `loading.tsx`
+- Error boundaries: `error.tsx`
+
+## Data fetching
+
+- Server Components fetch directly — no useEffect for initial data
+- Client Components use SWR or React Query for client-side fetching
+- API routes in `app/api/` — keep them thin, business logic in `src/lib/`
+
+## Performance
+
+- Images: always `next/image` — never raw `<img>`
+- Fonts: `next/font` — never Google Fonts CDN links
+- Code split naturally via the App Router; use `dynamic()` for heavy client libs
+
+## Deployment assumptions
+
+- Target: Vercel (or Node.js server)
+- Environment variables: `.env.local` for dev, Vercel dashboard for prod
